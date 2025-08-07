@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payslip Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="payslip-container">
+        <header>
+            <div class="company-logo-section">
+                <button onclick="document.getElementById('logoInput').click()" class="rounded-lg">Upload Logo</button>
+                <input type="file" id="logoInput" style="display: none;" onchange="previewLogo(event)" accept="image/*" required>
+                <img id="logoPreview" src="" alt="Company Logo" class="hidden mx-auto mt-2 rounded-lg" >
+                <p>Upload Logo</p>
+                <p>Maximum size of 1MB</p>
+            </div>
+            <div class="payslip-header">
+                <h3>Payslip For the Month</h3>
+                <input type="month" id="payslipMonth" class="rounded-lg">
+            </div>
+        </header>
+
+        <section class="company-details">
+            <h4>Company Details <span class="required-star">*</span></h4>
+            <label for="employeeName">Company Name</label>
+            <div class="input-group">
+                <input type="text" id="companyName" placeholder="Company Name" class="rounded-lg">
+            </div>
+            <label for="employeeName">Company Address</label>
+            <div class="input-group">
+                <input type="text" id="companyAddress" placeholder="Company Address" class="rounded-lg">
+            </div>
+        </section>
+
+        <section class="employee-pay-summary">
+            <h4>Employee Pay Summary <span class="required-star">*</span></h4>
+            <div class="grid grid-cols-2">
+                <div class="input-group">
+                    <label for="employeeName">Employee Name</label>
+                    <input type="text" id="employeeName" placeholder="Eg: Meera Krishnan" class="rounded-lg" required
+                        pattern="[A-Za-z\s]+">
+                </div>
+                <div class="input-group">
+                    <label for="employeeId">Employee ID</label>
+                    <input type="text" id="employeeId" placeholder="Eg: 1234" class="rounded-lg">
+                </div>
+                <div class="input-group">
+                    <label for="payPeriodStart">Pay Period</label>
+                    <div class="pay-period-container">
+                        <input type="date" id="payPeriodStart" class="rounded-lg">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="paidDays">Paid Days</label>
+                    <input type="number" id="paidDays" placeholder="Eg: 22" class="rounded-lg">
+                </div>
+                <div class="input-group">
+                    <label for="lossOfPayDays">Loss of Pay Days</label>
+                    <input type="number" id="lossOfPayDays" placeholder="0" class="rounded-lg">
+                </div>
+                <div class="input-group">
+                    <label for="payDate">Pay Date</label>
+                    <input type="date" id="payDate" class="rounded-lg">
+                </div>
+            </div>
+            <div id="additional-employee-fields"></div>
+            <button class="add-field-btn" onclick="addAdditionalField('employee')">+ Add Another Field</button>
+        </section>
+
+        <section class="earnings-deductions">
+            <div class="earnings-section">
+                <h4>Earnings</h4>
+                <div class="table-header">
+                    <p>Earnings Type</p>
+                    <p>Amount</p>
+                </div>
+                <div id="earnings-list">
+                    <div class="row">
+                        <input type="text" value="Basic" class="earning-type rounded-lg px-3 py-2">
+                        <input type="number" min="0" class="earning-amount rounded-lg px-3 py-2"
+                            oninput="calculateSummary()" onchange="validatePositive(this)">
+                    </div>
+                    <div class="row">
+                        <input type="text" value="House Rent Allowance" class="earning-type rounded-lg px-3 py-2">
+                        <input type="number" min="0" class="earning-amount rounded-lg px-3 py-2"
+                            oninput="calculateSummary()" onchange="validatePositive(this)">
+                    </div>
+                </div>
+                <button class="add-row-btn" onclick="addTableRow('earnings')">+ Add Earnings Row</button>
+                <div class="total-row">
+                    <p>Total Earnings:</p>
+                    <p id="total-earnings">₹ 0.00</p>
+                </div>
+            </div>
+
+            <div class="deductions-section">
+                <h4>Deductions</h4>
+                <div class="table-header">
+                    <p>Deduction Type</p>
+                    <p>Amount</p>
+                </div>
+                <div id="deductions-list">
+                    <div class="row">
+                        <input type="text" value="Income tax" class="deduction-type rounded-lg px-3 py-2">
+                        <input type="number" min="0" class="deduction-amount rounded-lg px-3 py-2"
+                            oninput="calculateSummary()" onchange="validatePositive(this)">
+                    </div>
+                    <div class="row">
+                        <input type="text" value="Provident Fund" class="deduction-type rounded-lg px-3 py-2">
+                        <input type="number" min="0" class="deduction-amount rounded-lg px-3 py-2"
+                            oninput="calculateSummary()" onchange="validatePositive(this)">
+                    </div>
+                </div>
+                <button class="add-row-btn" onclick="addTableRow('deductions')">+ Add Deductions Row</button>
+                <div class="total-row">
+                    <p>Total Deductions:</p>
+                    <p id="total-deductions">₹ 0.00</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="net-payable-summary">
+            <h4>Net Payable Summary</h4>
+            <div class="summary-row">
+                <p>Total Earnings</p>
+                <p id="summary-total-earnings">₹ 0.00</p>
+            </div>
+            <div class="summary-row">
+                <p>Total Deductions</p>
+                <p id="summary-total-deductions">₹ 0.00</p>
+            </div>
+            <div class="summary-row total-net-payable">
+                <p>Total Net Payable</p>
+                <p id="total-net-payable">₹ 0.00</p>
+            </div>
+        </section>
+
+        <div class="action-buttons">
+            <button onclick="printPayslip()" class="rounded-lg">Print Payslip</button>
+            <button onclick="resetForm()" class="rounded-lg">Reset</button>
+        </div>
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+
+</html>

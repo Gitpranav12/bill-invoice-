@@ -1,0 +1,369 @@
+/* Base styles for the body and container */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+.payslip-container {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    padding: 30px 40px;
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+}
+.company-logo-section {
+    text-align: center;
+    width: 150px;
+}
+.company-logo-section button {
+    background-color: #f0f4f8;
+    border: 1px solid #cbd5e1;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #334155;
+    transition: background-color 0.2s ease;
+}
+.company-logo-section button:hover {
+    background-color: #e2e8f0;
+}
+.company-logo-section p {
+    font-size: 11px;
+    color: #64748b;
+    margin: 4px 0;
+}
+#logoPreview {
+    max-width: 100px;
+    max-height: 100px;
+    margin-top: 10px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+.payslip-header {
+    text-align: right;
+}
+.payslip-header h3 {
+    margin: 0 0 10px 0;
+    color: #1a202c;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.payslip-header input[type="month"] {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #475569;
+}
+section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a202c;
+    margin-bottom: 20px;
+    position: relative;
+}
+.required-star {
+    color: #ef4444;
+}
+.input-group {
+    margin-bottom: 15px;
+}
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="month"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    color: #334155;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="month"]:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+}
+.employee-pay-summary .grid-cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 40px;
+}
+.pay-period-container {
+    display: flex;
+    gap: 10px;
+}
+.pay-period-container input {
+    flex: 1;
+}
+.add-field-btn, .add-row-btn {
+    background: none;
+    border: none;
+    color: #2a44eb;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 5px 0;
+    transition: color 0.2s ease;
+}
+.add-field-btn:hover, .add-row-btn:hover {
+    color: #2b6cb0;
+}
+.add-field-btn {
+    margin-top: 10px;
+    display: block;
+}
+.earnings-deductions {
+    display: flex;
+    gap: 40px;
+}
+.earnings-section,
+.deductions-section {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Updated Table Header to improve alignment */
+.table-header {
+    display: flex;
+    align-items: center; /* Vertically aligns text */
+    font-weight: 700;
+    color: #1a1a1b;
+    margin-bottom: 15px;
+    background-color: #9898985b;
+    padding: 10px 15px; /* Added padding */
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 8px 8px 0 0;
+}
+.table-header p:first-child {
+    flex: 2;
+}
+
+.table-header p:last-child {
+    flex: 1;
+    text-align: right;
+}
+.row {
+    display: flex;
+    margin-bottom: 10px;
+    align-items: center;
+}
+.row input[type="text"] {
+    flex: 2;
+    margin-right: 15px;
+}
+.row input[type="number"] {
+    flex: 1;
+    text-align: right;
+}
+.row input {
+    border: 1px solid #e2e8f0;
+    padding: 10px;
+    border-radius: 8px;
+}
+.remove-btn {
+    color: #ef4444;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 5px;
+    margin-left: 10px;
+    transition: color 0.2s ease;
+}
+.remove-btn:hover {
+    color: #b91c1c;
+}
+
+/* Updated Total Row to improve alignment */
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Vertically aligns text */
+    font-weight: 700;
+    margin-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+    font-size: 1.1rem;
+    color: #1a202c;
+    padding: 10px 15px; /* Added padding */
+}
+.net-payable-summary {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Vertically aligns text */
+    padding: 10px 15px; /* Added padding */
+    font-size: 1.05rem;
+    color: #334155;
+}
+.summary-row p:first-child {
+    font-weight: 500;
+}
+.total-net-payable {
+    font-weight: 700;
+    color: #10b981;
+    font-size: 1.4em;
+    border-top: 2px solid #e2e8f0;
+    margin-top: 15px;
+    padding-top: 15px;
+}
+.action-buttons {
+    text-align: center;
+    margin-top: 40px;
+}
+.action-buttons button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 15px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.action-buttons button:first-child {
+    background-color: #10b981;
+    color: #fff;
+}
+.action-buttons button:first-child:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+}
+.action-buttons button:last-child {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+.action-buttons button:last-child:hover {
+    background-color: #e2e8f0;
+    transform: translateY(-2px);
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .payslip-container {
+        padding: 20px;
+    }
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+    .payslip-header {
+        text-align: center;
+        margin-top: 20px;
+    }
+    .earnings-deductions {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .employee-pay-summary .grid-cols-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .action-buttons button {
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+/* Print-specific styles */
+@media print {
+    body {
+        background: none;
+        padding: 0;
+    }
+    .payslip-container {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+    .action-buttons, .add-row-btn, .add-field-btn, .company-logo-section button, input[type="file"], .remove-btn {
+        display: none !important;
+    }
+    input {
+        border: none !important;
+        background: none !important;
+        padding: 0 !important;
+    }
+    header {
+        border-bottom: 2px solid #333;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+    .payslip-header h3 {
+        color: #000;
+    }
+    .earnings-deductions {
+        border-bottom: 2px solid #333;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+    .total-net-payable {
+        color: #000 !important;
+    }
+    .company-logo-section img {
+        display: block !important;
+    }
+    .company-logo-section p {
+        display: none !important;
+    }
+    .table-header {
+        border-bottom: 1px solid #94a3b8;
+    }
+    .total-row {
+        border-top: 1px solid #94a3b8;
+    }
+    .net-payable-summary {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+    }
+    .summary-row {
+        padding: 5px 0;
+    }
+    .summary-row p, .total-row p {
+        color: #000 !important;
+    }
+}
