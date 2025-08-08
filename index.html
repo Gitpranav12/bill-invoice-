@@ -16,7 +16,7 @@
             <div class="company-logo-section">
                 <button onclick="document.getElementById('logoInput').click()" class="rounded-lg">Upload Logo</button>
                 <input type="file" id="logoInput" style="display: none;" onchange="previewLogo(event)" accept="image/*" required>
-                <img id="logoPreview" src="" alt="Company Logo" class="hidden mx-auto mt-2 rounded-lg" >
+                <img id="logoPreview" src="" alt="Company Logo" class="hidden mx-auto mt-2 rounded-lg">
                 <p>Upload Logo</p>
                 <p>Maximum size of 1MB</p>
             </div>
@@ -58,11 +58,11 @@
                 </div>
                 <div class="input-group">
                     <label for="paidDays">Paid Days</label>
-                    <input type="number" id="paidDays" placeholder="Eg: 22" class="rounded-lg">
+                    <input type="number" id="paidDays" max="31" placeholder="Eg: 22" class="rounded-lg" oninput="validateNumberInput(this)">
                 </div>
                 <div class="input-group">
                     <label for="lossOfPayDays">Loss of Pay Days</label>
-                    <input type="number" id="lossOfPayDays" placeholder="0" class="rounded-lg">
+                    <input type="number" id="lossOfPayDays" max="31" placeholder="0" class="rounded-lg" oninput="validateNumberInput(this)">
                 </div>
                 <div class="input-group">
                     <label for="payDate">Pay Date</label>

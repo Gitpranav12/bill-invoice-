@@ -335,10 +335,14 @@ input[type="month"]:focus {
     .payslip-header h3 {
         color: #000;
     }
+     .earnings-section {
+        break-inside: avoid;
+    }
     .earnings-deductions {
         border-bottom: 2px solid #333;
         padding-bottom: 15px;
         margin-bottom: 15px;
+        break-inside: avoid;
     }
     .total-net-payable {
         color: #000 !important;
